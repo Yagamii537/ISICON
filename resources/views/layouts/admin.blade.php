@@ -8,7 +8,7 @@
   <!-- Bootstrap 5 + Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="icon" href="{{ asset('img/isicon-icon.png') }}">
+  <link rel="icon" href="{{ asset('img/isicon.png') }}">
 
   @livewireStyles
   <style>
@@ -89,7 +89,7 @@
         </button>
         <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="#">
           <img src="{{ asset('img/isicon.png') }}" alt="ISICON" height="24">
-          <span>PetroIR</span>
+
         </a>
       </div>
     </div>

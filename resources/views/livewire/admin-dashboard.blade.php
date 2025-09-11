@@ -2,7 +2,7 @@
   {{-- ===== SIDEBAR ===== --}}
   <nav class="sidebar shadow-sm">
     <div class="brand">
-      <img src="{{ asset('img/isicon-icon.png') }}" alt="ISICON">
+      <img src="{{ asset('img/isicon.png') }}" alt="ISICON">
       <span class="text">ISICON</span>
     </div>
 
