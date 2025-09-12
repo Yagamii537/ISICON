@@ -21,6 +21,7 @@
               <tr>
                 <th style="width:80px">ID</th>
                 <th>Nombre</th>
+                <th style="width:120px">BL</th>
                 <th style="width:180px">Creado</th>
                 <th style="width:130px" class="text-end">Acciones</th>
               </tr>
@@ -30,6 +31,7 @@
                 <tr>
                   <td>{{ $row->id }}</td>
                   <td>{{ $row->nombre }}</td>
+                  <td>{{ $row->bl ?? '—' }}</td>
                   <td class="text-nowrap">{{ $row->created_at?->format('Y-m-d H:i') }}</td>
                   <td class="text-end">
                     <div class="btn-group btn-group-sm">

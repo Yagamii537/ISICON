@@ -11,6 +11,7 @@ return new class extends Migration {
             $table->engine = 'InnoDB';
             $table->id(); // BIGINT UNSIGNED AI
             $table->string('nombre', 100);
+            $table->string('bl', 50)->nullable();
             $table->timestamps();
             $table->index('nombre');
         });

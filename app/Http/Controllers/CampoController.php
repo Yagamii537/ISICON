@@ -20,7 +20,11 @@ class CampoController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate(['nombre' => 'required|string|max:100']);
+        $data = $request->validate([
+            'nombre' => 'required|string|max:100',
+            'bl'     => 'nullable|string|max:50', // ← nuevo
+        ]);
+
         Campo::create($data);
         return redirect()->route('campos.index')->with('ok', 'Campo creado.');
     }
@@ -32,7 +36,11 @@ class CampoController extends Controller
 
     public function update(Request $request, Campo $campo)
     {
-        $data = $request->validate(['nombre' => 'required|string|max:100']);
+        $data = $request->validate([
+            'nombre' => 'required|string|max:100',
+            'bl'     => 'nullable|string|max:50', // ← nuevo
+        ]);
+
         $campo->update($data);
         return redirect()->route('campos.index')->with('ok', 'Campo actualizado.');
     }

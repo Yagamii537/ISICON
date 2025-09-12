@@ -77,23 +77,56 @@
     .bg-brand-soft{ background:var(--isicon-blue-soft)!important; }
 
     html,body{ overflow-x:hidden; }
+
+    .user-name{ max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 768px){ .user-name{ max-width: 140px; } }
+
   </style>
 </head>
 <body class="bg-body-tertiary">
-  <nav class="navbar navbar-expand-lg bg-white brand-topbar">
-    <div class="container-fluid">
-      <div class="d-flex align-items-center gap-2">
-        <!-- Hamburguesa -->
-        <button id="sidebarToggle" class="btn btn-outline-secondary border-0">
-          <i class="bi bi-list fs-4"></i>
-        </button>
-        <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="#">
-          <img src="{{ asset('img/isicon.png') }}" alt="ISICON" height="24">
-
-        </a>
-      </div>
+ <nav class="navbar navbar-expand-lg bg-white brand-topbar">
+  <div class="container-fluid">
+    <div class="d-flex align-items-center gap-2">
+      <button id="sidebarToggle" class="btn btn-outline-secondary border-0">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="{{ route('admin.dashboard') }}">
+        <img src="{{ asset('img/isicon.png') }}" alt="ISICON" height="24"><span>PetroIR</span>
+      </a>
     </div>
-  </nav>
+
+    {{-- === Nombre del usuario conectado (derecha) === --}}
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <span class="d-none d-md-inline text-secondary small">Bienvenido,</span>
+
+      <div class="dropdown">
+        <button class="btn btn-light border rounded-pill d-flex align-items-center gap-2"
+                data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-person-circle fs-5"></i>
+          <span class="user-name fw-semibold">
+            {{ auth()->user()->name ?? 'Usuario' }}
+          </span>
+          <i class="bi bi-caret-down-fill small"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li class="dropdown-header small">
+            {{ auth()->user()->email ?? '' }}
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <a class="dropdown-item" href="#"
+               onclick="event.preventDefault(); document.getElementById('logout-form-top').submit();">
+              <i class="bi bi-box-arrow-right me-2"></i>Salir
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <form id="logout-form-top" class="d-none" method="POST" action="{{ route('logout') }}">@csrf</form>
+    </div>
+  </div>
+</nav>
+
 
   <!-- Aquí se dibuja el componente (incluye .app-shell) -->
   <main>
@@ -116,5 +149,6 @@
     })();
   </script>
   @livewireScripts
+    @stack('scripts')
 </body>
 </html>
